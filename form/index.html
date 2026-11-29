@@ -681,7 +681,7 @@
 </select>
 </div>
 <div class="field">
-<label>Current Relationship Status <span class="req">*</span></label>
+<label>Current Relationship Status <span class="opt">(you must be single to join our service)</span> <span class="req">*</span></label>
 <select name="relationship_status" required="">
 <option value="">Select status</option>
 <option>Never married</option>
@@ -1750,6 +1750,8 @@
   const FORM_ENDPOINT = 'https://formspree.io/f/xojynjke';
   const FORMSUBMIT_ENDPOINT = 'https://formsubmit.co/ajax/hello@sparkedconnection.com';
   const GOOGLE_SHEETS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbyKrKHx4wZKvW-Xu7QLcH7Wc9H1WrOEVKdMR4iF_NrBJ7vJQjmqAieNV9JWISVxorhq/exec';
+  // Sends the 'You're in the Sparked Singles Club' confirmation email from hello@sparkedconnection.com
+  const CLUB_CONFIRMATION_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbw28QrqCS_osXyDC_yii16eT0rkM7gFRg6urELYiyOhUw-C5ImUq0s0jVmslX7rKQNh/exec';
 
   // Stamped once, when this script runs (i.e. when the page loads) -- sent
   // to the CRM so it can reject a submission that arrives implausibly fast
@@ -2004,6 +2006,28 @@
     return true;
   }
 
+  // Fire-and-forget: only the fields needed for the email are sent, and only when the Singles Club is ticked.
+  async function submitClubConfirmation(payload) {
+    if (!CLUB_CONFIRMATION_WEB_APP_URL) return false;
+    const services = [].concat(payload.service_interest || []).join(' | ');
+    if (!/singles club/i.test(services)) return false;
+
+    const slim = {
+      email: payload.email || '',
+      first_name: payload.first_name || '',
+      name: payload.name || '',
+      service_interest: payload.service_interest || []
+    };
+
+    await fetch(CLUB_CONFIRMATION_WEB_APP_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+      body: new URLSearchParams({ payload: JSON.stringify(slim) }).toString()
+    });
+    return true;
+  }
+
   async function submitBackupToGoogleSheets(payload) {
     if (!GOOGLE_SHEETS_WEB_APP_URL) return false;
 
@@ -2141,6 +2165,12 @@
       results.googleSheets = await submitBackupToGoogleSheets(payload);
     } catch (err) {
       console.error('Google Sheets logging failed:', err);
+    }
+    // Confirmation email for Sparked Singles Club sign-ups - never blocks the submission.
+    try {
+      await submitClubConfirmation(payload);
+    } catch (err) {
+      console.error('Club confirmation email request failed:', err);
     }
 
     if (!results.formbold && !results.formspree && !results.formsubmit && !results.crm && !results.googleSheets) {
