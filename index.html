@@ -1260,7 +1260,7 @@ section,
 <style id="sc-promo-css">
 :root{--promo-h:46px}
 html{scroll-padding-top:calc(5.5rem + var(--promo-h))}
-.sc-promo{position:fixed;top:0;left:0;right:0;height:var(--promo-h);z-index:60;display:flex;align-items:center;justify-content:center;gap:14px;padding:0 14px;text-decoration:none;color:#fff;overflow:hidden;
+.sc-promo{position:fixed;top:0;left:0;right:0;min-height:46px;z-index:60;display:flex;align-items:center;justify-content:center;gap:14px;padding:0 14px;text-decoration:none;color:#fff;overflow:hidden;
 background:linear-gradient(100deg,#1e2d4f 0%,#2c3463 45%,#5a2a55 100%)}
 .sc-promo:before{content:"";position:absolute;inset:0;opacity:.18;pointer-events:none;
 background-image:radial-gradient(rgba(240,207,138,.9) 1px,transparent 1.2px);background-size:14px 14px}
@@ -1271,7 +1271,8 @@ background-image:radial-gradient(rgba(240,207,138,.9) 1px,transparent 1.2px);bac
 background:linear-gradient(90deg,#e6a961,#f6dca4,#e6a961);background-size:200% 100%;animation:scPromoShine 3.5s linear infinite}
 @keyframes scPromoShine{to{background-position:-200% 0}}
 .sc-promo-text{font-size:.92rem;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sc-promo-text strong{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:700;font-size:1.12rem;color:#fff;margin-right:6px}
+.sc-promo-title{flex:none;font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:700;font-size:1.12rem;color:#fff;margin-right:-4px}
+.sc-promo-br{display:none}
 .sc-promo-cta{flex:none;font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#f0cf8a;border-bottom:1px solid rgba(240,207,138,.6);padding-bottom:1px}
 .sc-promo:hover .sc-promo-cta{color:#fff;border-color:#fff}
 .sc-promo .sc-short{display:none}
@@ -1279,14 +1280,35 @@ nav.fixed.top-0{top:var(--promo-h)!important}
 #sc-hero{margin-top:var(--promo-h)}
 .mobile-menu-panel{top:calc(5.5rem + var(--promo-h))!important}
 @media(max-width:760px){
- .sc-promo{gap:9px;padding:0 10px}
+ :root{--promo-h:62px}
+ .sc-promo{flex-wrap:wrap;align-content:center;gap:3px 8px;padding:7px 10px}
  .sc-promo .sc-long{display:none}.sc-promo .sc-short{display:inline}
- .sc-promo-icons svg:last-child{display:none}
- .sc-promo-text{font-size:.82rem}.sc-promo-text strong{font-size:1rem}
- .sc-promo-pill{font-size:.56rem;padding:4px 8px;letter-spacing:.12em}
- .sc-promo-cta{display:none}
+ .sc-promo-icons{display:flex;gap:4px}
+ .sc-promo-icons svg{width:18px;height:18px}
+ .sc-promo-br{display:block;flex-basis:100%;height:0}
+ .sc-promo-title{font-size:1.05rem;margin-right:0}
+ .sc-promo-pill{font-size:.56rem;padding:4px 9px;letter-spacing:.13em}
+ .sc-promo-text{font-size:.8rem;white-space:normal;opacity:.92}
+ .sc-promo-cta{font-size:.62rem;letter-spacing:.12em}
 }
 @media(prefers-reduced-motion:reduce){.sc-promo-pill{animation:none}}
+</style>
+<style id="sc-typist-css">
+.sc-promo-icons .sc-typist{height:27px;width:auto;overflow:visible}
+.sc-promo-icons .sc-typist-a{width:40px}.sc-promo-icons .sc-typist-b{width:72px}
+.sc-typist .sc-t-arm1,.sc-typist .sc-t-arm2{transform-box:fill-box;transform-origin:0 50%}
+.sc-t-arm1{animation:scType1 .45s ease-in-out infinite alternate}
+.sc-t-arm2{animation:scType2 .45s ease-in-out infinite alternate}
+.sc-t-head{transform-box:fill-box;transform-origin:50% 100%;animation:scNod 3s ease-in-out infinite}
+.sc-t-glow{animation:scGlow 1.8s ease-in-out infinite}
+.sc-steam{animation:scSteam 2.4s ease-in-out infinite}.sc-steam2{animation-delay:.8s}
+@keyframes scType1{from{transform:rotate(-9deg)}to{transform:rotate(4deg)}}
+@keyframes scType2{from{transform:rotate(5deg)}to{transform:rotate(-8deg)}}
+@keyframes scNod{0%,70%,100%{transform:rotate(0)}80%{transform:rotate(4deg)}90%{transform:rotate(-2deg)}}
+@keyframes scGlow{0%,100%{opacity:.15}50%{opacity:.75}}
+@keyframes scSteam{0%{opacity:0;transform:translateY(1.5px)}40%{opacity:.9}100%{opacity:0;transform:translateY(-2.5px)}}
+@media(max-width:760px){.sc-promo-icons .sc-typist{height:23px}.sc-promo-icons .sc-typist-a{width:34px}.sc-promo-icons .sc-typist-b{width:50px;height:19px}.sc-promo{column-gap:7px}.sc-promo-title{font-size:.98rem}}
+@media(prefers-reduced-motion:reduce){.sc-t-arm1,.sc-t-arm2,.sc-t-head,.sc-t-glow,.sc-steam{animation:none}}
 </style>
 </head>
 
@@ -1382,13 +1404,51 @@ nav.fixed.top-0{top:var(--promo-h)!important}
 <div class="min-h-screen">
 <a class="sc-promo" href="https://www.singles-network.com/" target="_blank" rel="noopener noreferrer" aria-label="Friendly coworking days for single professionals, coming February 2027. Visit the Singles Network">
 <span class="sc-promo-icons" aria-hidden="true">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="10" rx="1.5"/><path d="M2 19h20l-1.5-3h-17z"/></svg>
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M9 3c0 1.5 1.5 1.5 1.5 3M12.5 3c0 1.5 1.5 1.5 1.5 3"/></svg>
+<svg class="sc-typist sc-typist-b" viewBox="0 0 106 40" aria-hidden="true"><rect x="25.5" y="21" width="55.0" height="2.4" rx="1.2" fill="#e3b46a"/><rect x="31" y="23" width="2" height="15.6" rx="1" fill="#e3b46a"/><rect x="73" y="23" width="2" height="15.6" rx="1" fill="#e3b46a"/><g>
+<g opacity=".8"><rect x="7.2" y="14.5" width="2.2" height="11.5" rx="1.1" fill="#f0cf8a" transform="rotate(-8 8.3 20)"/>
+<rect x="8" y="25.6" width="12.5" height="2.2" rx="1.1" fill="#f0cf8a"/>
+<rect x="13.4" y="27.6" width="1.8" height="8.6" fill="#f0cf8a"/>
+<path d="M8.6 36.9 H20" stroke="#f0cf8a" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="8.8" cy="38.2" r="1.1" fill="#f0cf8a"/><circle cx="19.8" cy="38.2" r="1.1" fill="#f0cf8a"/></g>
+<path d="M15 25 L24.8 25.4 L25.4 36.4" stroke="#9fb0d6" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M25.2 37.6 H29" stroke="#f0cf8a" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M15.6 24.4 L18.3 14.8" stroke="#e88fae" stroke-width="6.4" stroke-linecap="round"/>
+<path class="sc-t-arm2" style="animation-delay:0s" d="M22.6 19.2 L32.6 18.2" stroke="#f3d2a6" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+<path d="M18.6 15.8 L22.8 19.4" stroke="#e88fae" stroke-width="2.8" stroke-linecap="round"/>
+<path class="sc-t-arm1" style="animation-delay:0s" d="M22.8 19.4 L33.2 18.9" stroke="#f3d2a6" stroke-width="2.2" stroke-linecap="round"/>
+<g class="sc-t-head" style="animation-delay:0s"><circle cx="20.4" cy="9" r="3.7" fill="#f3d2a6"/>
+<path d="M16.8 9.6 C16.2 5.2 19.6 3.8 22.3 5 C23.6 5.6 24.2 6.6 24.3 7.4 C22 7.2 19.8 6.8 18.6 8.6 C18.2 9.4 17.6 10.2 16.8 9.6 Z" fill="#c58a52"/>
+<circle cx="16.4" cy="6.4" r="1.7" fill="#c58a52"/></g>
+<rect x="33" y="19.3" width="13.4" height="1.6" rx=".8" fill="#f7e6c4"/>
+<path d="M45.6 20.2 L48.6 8.9 L50.5 9.3 L47.5 20.4 Z" fill="#f7e6c4"/>
+
+</g><g transform="translate(106 0) scale(-1 1)">
+<g opacity=".8"><rect x="7.2" y="14.5" width="2.2" height="11.5" rx="1.1" fill="#f0cf8a" transform="rotate(-8 8.3 20)"/>
+<rect x="8" y="25.6" width="12.5" height="2.2" rx="1.1" fill="#f0cf8a"/>
+<rect x="13.4" y="27.6" width="1.8" height="8.6" fill="#f0cf8a"/>
+<path d="M8.6 36.9 H20" stroke="#f0cf8a" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="8.8" cy="38.2" r="1.1" fill="#f0cf8a"/><circle cx="19.8" cy="38.2" r="1.1" fill="#f0cf8a"/></g>
+<path d="M15 25 L24.8 25.4 L25.4 36.4" stroke="#9fb0d6" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M25.2 37.6 H29" stroke="#f0cf8a" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M15.6 24.4 L18.3 14.8" stroke="#9ec5e8" stroke-width="6.4" stroke-linecap="round"/>
+<path class="sc-t-arm2" style="animation-delay:.25s" d="M22.6 19.2 L32.6 18.2" stroke="#f3d2a6" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+<path d="M18.6 15.8 L22.8 19.4" stroke="#9ec5e8" stroke-width="2.8" stroke-linecap="round"/>
+<path class="sc-t-arm1" style="animation-delay:.25s" d="M22.8 19.4 L33.2 18.9" stroke="#f3d2a6" stroke-width="2.2" stroke-linecap="round"/>
+<g class="sc-t-head" style="animation-delay:.25s"><circle cx="20.4" cy="9" r="3.7" fill="#f3d2a6"/>
+<path d="M16.8 9.6 C16.2 5.2 19.6 3.8 22.3 5 C23.6 5.6 24.2 6.6 24.3 7.4 C22 7.2 19.8 6.8 18.6 8.6 C18.2 9.4 17.6 10.2 16.8 9.6 Z" fill="#c58a52"/>
+</g>
+<rect x="33" y="19.3" width="13.4" height="1.6" rx=".8" fill="#f7e6c4"/>
+<path d="M45.6 20.2 L48.6 8.9 L50.5 9.3 L47.5 20.4 Z" fill="#f7e6c4"/>
+
+</g></svg>
 </span>
 <span class="sc-promo-pill">Coming February</span>
-<span class="sc-promo-text"><strong>Singles Coworking</strong><span class="sc-long">Friendly coworking days for single professionals in London</span><span class="sc-short">for single professionals</span></span>
-<span class="sc-promo-cta">Join the Singles Network &rarr;</span>
+<strong class="sc-promo-title">Singles Coworking</strong>
+<span class="sc-promo-br" aria-hidden="true"></span>
+<span class="sc-promo-text"><span class="sc-long">Friendly coworking days for single professionals in London</span><span class="sc-short">for single professionals &middot;</span></span>
+<span class="sc-promo-cta"><span class="sc-long">Join the Singles Network &rarr;</span><span class="sc-short">Find out more &rarr;</span></span>
 </a>
+<script>(function(){var b=document.querySelector('.sc-promo');if(!b)return;function f(){document.documentElement.style.setProperty('--promo-h',b.offsetHeight+'px')}f();window.addEventListener('resize',f);window.addEventListener('load',f);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(f)})();</script>
 <nav class="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-md border-b border-border">
 <div class="container mx-auto px-4">
 <div class="flex items-center justify-between h-16 md:h-20 relative">
@@ -1553,7 +1613,7 @@ nav.fixed.top-0{top:var(--promo-h)!important}
 <div class="sc-rating-strip" style="background:#fff;border-bottom:1px solid rgba(201,165,92,.35);padding:10px 16px;text-align:center;font-size:.92rem;color:#1e2d4f;line-height:1.5">
 <span style="color:#c9a55c;font-size:1.05rem;letter-spacing:1px" aria-hidden="true">&#9733;</span>
 <strong style="font-weight:700">4.9 out of 5</strong> on Google reviews
-<span aria-hidden="true" style="color:rgba(30,45,74,.35);margin:0 8px">&middot;</span>
+<br>
 <a href="#reviews" style="color:hsl(340 55% 45%);font-weight:600;text-decoration:underline;text-underline-offset:3px">Read reviews</a>
 </div>
 <style id="sc-hub-css">
