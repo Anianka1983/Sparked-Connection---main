@@ -446,58 +446,125 @@
     .footer-bottom p { font-size: .875rem; color: hsl(var(--primary-foreground) / .5); }
     .footer-bottom .heart { color: hsl(var(--accent)); }
   </style>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@1,700&display=swap" rel="stylesheet">
+<style id="sc-promo-css">
+:root{--promo-h:46px}
+html{scroll-padding-top:calc(6rem + var(--promo-h))}
+.sc-promo{position:fixed;top:0;left:0;right:0;min-height:46px;z-index:60;display:flex;align-items:center;justify-content:center;gap:14px;padding:0 14px;text-decoration:none;color:#fff;overflow:hidden;
+background:linear-gradient(100deg,#1e2d4f 0%,#2c3463 45%,#5a2a55 100%)}
+.sc-promo:before{content:"";position:absolute;inset:0;opacity:.18;pointer-events:none;
+background-image:radial-gradient(rgba(240,207,138,.9) 1px,transparent 1.2px);background-size:14px 14px}
+.sc-promo>*{position:relative}
+.sc-promo-icons{display:flex;align-items:center;gap:6px;color:#f0cf8a}
+.sc-promo-icons svg{width:22px;height:22px;display:block}
+.sc-promo-pill{flex:none;font-size:.62rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#1e2d4f;padding:5px 10px;border-radius:999px;
+background:linear-gradient(90deg,#e6a961,#f6dca4,#e6a961);background-size:200% 100%;animation:scPromoShine 3.5s linear infinite}
+@keyframes scPromoShine{to{background-position:-200% 0}}
+.sc-promo-text{font-size:.92rem;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sc-promo-title{flex:none;font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:700;font-size:1.12rem;color:#fff;margin-right:-4px}
+.sc-promo-br{display:none}
+.sc-promo-cta{flex:none;font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#f0cf8a;border-bottom:1px solid rgba(240,207,138,.6);padding-bottom:1px}
+.sc-promo:hover .sc-promo-cta{color:#fff;border-color:#fff}
+.sc-promo .sc-short{display:none}
+.scx-nav{top:var(--promo-h)!important}
+
+.scx-mobile{top:calc(64px + var(--promo-h))!important}
+@media(max-width:760px){
+ :root{--promo-h:62px}
+ .sc-promo{flex-wrap:wrap;align-content:center;gap:3px 8px;padding:7px 10px}
+ .sc-promo .sc-long{display:none}.sc-promo .sc-short{display:inline}
+ .sc-promo-icons{display:flex;gap:4px}
+ .sc-promo-icons svg{width:18px;height:18px}
+ .sc-promo-br{display:block;flex-basis:100%;height:0}
+ .sc-promo-title{font-size:1.05rem;margin-right:0}
+ .sc-promo-pill{font-size:.56rem;padding:4px 9px;letter-spacing:.13em}
+ .sc-promo-text{font-size:.8rem;white-space:normal;opacity:.92}
+ .sc-promo-cta{font-size:.62rem;letter-spacing:.12em}
+}
+@media(prefers-reduced-motion:reduce){.sc-promo-pill{animation:none}}
+</style>
+<style id="sc-typist-css">
+.sc-promo-icons .sc-typist{height:27px;width:auto;overflow:visible}
+.sc-promo-icons .sc-typist-a{width:40px}.sc-promo-icons .sc-typist-b{width:72px}
+.sc-typist .sc-t-arm1,.sc-typist .sc-t-arm2{transform-box:fill-box;transform-origin:0 50%}
+.sc-t-arm1{animation:scType1 .45s ease-in-out infinite alternate}
+.sc-t-arm2{animation:scType2 .45s ease-in-out infinite alternate}
+.sc-t-head{transform-box:fill-box;transform-origin:50% 100%;animation:scNod 3s ease-in-out infinite}
+.sc-t-glow{animation:scGlow 1.8s ease-in-out infinite}
+.sc-steam{animation:scSteam 2.4s ease-in-out infinite}.sc-steam2{animation-delay:.8s}
+@keyframes scType1{from{transform:rotate(-9deg)}to{transform:rotate(4deg)}}
+@keyframes scType2{from{transform:rotate(5deg)}to{transform:rotate(-8deg)}}
+@keyframes scNod{0%,70%,100%{transform:rotate(0)}80%{transform:rotate(4deg)}90%{transform:rotate(-2deg)}}
+@keyframes scGlow{0%,100%{opacity:.15}50%{opacity:.75}}
+@keyframes scSteam{0%{opacity:0;transform:translateY(1.5px)}40%{opacity:.9}100%{opacity:0;transform:translateY(-2.5px)}}
+@media(max-width:760px){.sc-promo-icons .sc-typist{height:23px}.sc-promo-icons .sc-typist-a{width:34px}.sc-promo-icons .sc-typist-b{width:50px;height:19px}.sc-promo{column-gap:7px}.sc-promo-title{font-size:.98rem}}
+@media(prefers-reduced-motion:reduce){.sc-t-arm1,.sc-t-arm2,.sc-t-head,.sc-t-glow,.sc-steam{animation:none}}
+</style>
+<style id="scx-nav-css">
+.scx-nav{position:fixed;top:0;left:0;right:0;z-index:50;background:hsl(22 38% 95% / .95);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid hsl(36 20% 88%);font-family:"Inter",system-ui,sans-serif}
+.scx-nav-inner{max-width:1400px;margin:0 auto;padding:0 1rem;display:flex;align-items:center;justify-content:space-between;height:64px}
+.scx-logo-link{display:flex;align-items:center;flex-shrink:0}
+.scx-logo{height:80px;width:auto;display:block}
+.scx-links{display:none;align-items:center;gap:32px}
+.scx-links a{font-size:.875rem;font-weight:500;line-height:1;text-decoration:none;white-space:nowrap;color:hsl(220 20% 45%);transition:color .2s}
+.scx-links a:hover{color:hsl(220 50% 25%)}
+.scx-links a.scx-refer{color:hsl(340 55% 45%)}
+.scx-cta{display:none;position:relative;left:-102px}
+.scx-btn{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:8px 16px;background:hsl(340 55% 45%);color:#fff;border:none;border-radius:999px;font-size:.875rem;font-weight:500;font-family:inherit;cursor:pointer;box-shadow:0 4px 6px #b2345e40,0 2px 3px #b2345e26;transition:transform .3s,box-shadow .3s}
+.scx-btn:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 8px 20px #b2345e59,0 4px 8px #b2345e33}
+.scx-toggle{display:flex;align-items:center;justify-content:center;padding:8px;background:none;border:none;color:hsl(220 45% 20%);cursor:pointer}
+.scx-mobile{display:none;position:fixed;top:64px;left:0;right:0;z-index:80;background:hsl(22 38% 95%);border-bottom:1px solid hsl(36 20% 88%);box-shadow:0 0 0 2px #E6A961,0 4px 6px -1px hsl(220 30% 20% / .06);padding:1rem;font-family:"Inter",system-ui,sans-serif}
+.scx-mobile.open{display:block}
+.scx-mobile a.scx-mlink{display:block;padding:.875rem 0;color:hsl(220 45% 20%);font-weight:500;text-decoration:none;border-bottom:1px solid hsl(36 20% 88%)}
+.scx-mobile .scx-btn{width:100%;margin-top:1rem}
+.scx-spacer{height:calc(64px + var(--promo-h))}
+@media(min-width:768px){.scx-nav-inner{height:80px}.scx-logo{height:100px;transform:translateX(100px)}.scx-links{display:flex}.scx-cta{display:block}.scx-toggle{display:none}.scx-mobile{display:none!important}.scx-spacer{height:calc(80px + var(--promo-h))}}
+</style>
+
+<style>.page-hero{padding-top:3rem!important}</style>
+<style>.sc-promo,.sc-promo-pill,.sc-promo-text,.sc-promo-cta{font-family:"Inter",system-ui,sans-serif}.sc-promo-title{font-family:"Cormorant Garamond",Georgia,serif}</style>
+<style>@media(max-width:760px){.sc-promo-pill{font-size:.52rem!important;padding:4px 8px!important;letter-spacing:.1em!important}.sc-promo-title{font-size:.9rem!important}.sc-promo{column-gap:6px!important}}</style>
+<style id="no-promo">:root{--promo-h:0px!important}</style>
 </head>
 <body>
 
-<!-- ── NAV ── -->
-<nav>
-  <div class="nav-inner">
-    <a href="https://sparkedconnection.com/" aria-label="Sparked Connection home">
-      <img src="/logo.svg" alt="Sparked Connection" class="site-logo">
-    </a>
-
-    <div class="nav-links">
+<nav class="scx-nav" aria-label="Main">
+  <div class="scx-nav-inner">
+    <a class="scx-logo-link" href="https://sparkedconnection.com/" aria-label="Sparked Connection home"><img src="/logo.svg" alt="Sparked Connection" class="scx-logo"></a>
+    <div class="scx-links">
       <a href="https://sparkedconnection.com/#how-it-works">How It Works</a>
       <a href="https://sparkedconnection.com/plans/">Plans</a>
       <a href="https://sparkedconnection.com/#events">Events</a>
+      <a href="https://sparkedconnection.com/#coworking">Coworking</a>
       <a href="https://sparkedconnection.com/the-science/">The Science</a>
+      <a href="https://sparkedconnection.com/#faq">FAQ</a>
       <a href="https://articles.sparkedconnection.com/" target="_blank" rel="noopener noreferrer">Journal</a>
-      <a href="https://www.sparkedconnection.com/refer-a-friend" class="refer">Refer a Friend</a>
+      <a class="scx-refer" href="https://www.sparkedconnection.com/refer-a-friend">Refer a Friend</a>
     </div>
-
-    <div class="nav-cta">
-      <a href="https://sparkedconnection.com/form/" target="_blank" rel="noopener noreferrer">
-        <button class="cta-btn">Join FREE</button>
-      </a>
-    </div>
-
-    <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/>
-      </svg>
+    <div class="scx-cta"><a href="https://sparkedconnection.com/form/" target="_blank" rel="noopener noreferrer"><button class="scx-btn" type="button">Join FREE</button></a></div>
+    <button class="scx-toggle" id="scx-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="scx-mobile">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
     </button>
   </div>
 </nav>
-
-<div class="mobile-menu-panel" id="mobile-menu">
-  <a class="mobile-menu-link" href="https://sparkedconnection.com/#how-it-works">How It Works</a>
-  <a class="mobile-menu-link" href="https://sparkedconnection.com/plans/">Plans</a>
-  <a class="mobile-menu-link" href="https://sparkedconnection.com/#events">Events</a>
-  <a class="mobile-menu-link" href="https://sparkedconnection.com/the-science/">The Science</a>
-  <a class="mobile-menu-link" href="https://articles.sparkedconnection.com/" target="_blank" rel="noopener noreferrer">Journal</a>
-  <a class="mobile-menu-link" href="https://www.sparkedconnection.com/refer-a-friend" style="color:hsl(340 55% 45%);font-weight:600;">Refer a Friend</a>
-  <div class="mobile-cta-wrap">
-    <a href="https://sparkedconnection.com/form/" target="_blank" rel="noopener noreferrer" style="width:100%;">
-      <button class="cta-btn" style="width:100%;">Join FREE</button>
-    </a>
-  </div>
+<div class="scx-mobile" id="scx-mobile">
+  <a class="scx-mlink" href="https://sparkedconnection.com/#how-it-works">How It Works</a>
+  <a class="scx-mlink" href="https://sparkedconnection.com/plans/">Plans</a>
+  <a class="scx-mlink" href="https://sparkedconnection.com/#events">Events</a>
+  <a class="scx-mlink" href="https://sparkedconnection.com/#coworking">Coworking</a>
+  <a class="scx-mlink" href="https://sparkedconnection.com/the-science/">The Science</a>
+  <a class="scx-mlink" href="https://articles.sparkedconnection.com/" target="_blank" rel="noopener noreferrer">Journal</a>
+  <a class="scx-mlink" href="https://www.sparkedconnection.com/refer-a-friend" style="color:hsl(340 55% 45%);font-weight:600">Refer a Friend</a>
+  <a href="https://sparkedconnection.com/form/" target="_blank" rel="noopener noreferrer"><button class="scx-btn" type="button">Join FREE</button></a>
 </div>
+<div class="scx-spacer" aria-hidden="true"></div>
+<script>(function(){var t=document.getElementById('scx-toggle'),p=document.getElementById('scx-mobile');if(!t||!p)return;function c(){p.classList.remove('open');t.setAttribute('aria-expanded','false')}t.addEventListener('click',function(e){e.stopPropagation();var o=p.classList.toggle('open');t.setAttribute('aria-expanded',o)});p.querySelectorAll('a').forEach(function(a){a.addEventListener('click',c)});document.addEventListener('click',function(e){if(!p.contains(e.target)&&!t.contains(e.target))c()});document.addEventListener('keydown',function(e){if(e.key==='Escape')c()})})();</script>
 
 <!-- ── PAGE HERO ── -->
 <header class="page-hero">
   <p class="eyebrow">Legal &amp; Trust</p>
   <h1>Refund &amp; Cancellation Policy</h1>
-  <p>Sparked Connection Ltd &mdash; Last updated September 2026</p>
+  <p>Sparked Connection Ltd &mdash; Last updated November 2026</p>
 </header>
  
 <!-- ── CONTENT ── -->
@@ -517,7 +584,7 @@
       <a href="#s8a"><span class="num">8A.</span> Membership Pause &amp; Hold Policy</a>
       <a href="#s9"><span class="num">9.</span> Suspension or Termination</a>
       <a href="#s10"><span class="num">10.</span> Exceptional Circumstances</a>
-      <a href="#s11"><span class="num">11.</span> Optional Member Events</a>
+      <a href="#s11"><span class="num">11.</span> Member Events &amp; Coworking Days</a>
       <a href="#s12"><span class="num">12.</span> Statutory Rights</a>
       <a href="#s13"><span class="num">13.</span> Contact</a>
       <a href="#s14"><span class="num">14.</span> A Final Note</a>
@@ -528,7 +595,7 @@
  
   <div class="policy-section" id="s1">
     <h2><span class="section-num">1.</span> Overview</h2>
-    <p>This Refund &amp; Cancellation Policy explains your rights and our approach to cancellations and refunds when using Sparked Connection's matchmaking services.</p>
+    <p>This Refund &amp; Cancellation Policy explains your rights and our approach to cancellations and refunds when using Sparked Connection's services, including matchmaking memberships, Member Events and Coworking Days. The Sparked Singles Club and the Singles Network are free to join, so no refund applies to them.</p>
     <p>Sparked Connection provides a bespoke, personalised matchmaking service, involving time, expertise, and human judgement. Optional Member Events may be offered from time to time but do not form part of the core contracted matchmaking service. As such, refund rights are limited once the service has begun.</p>
   </div>
  
@@ -536,9 +603,10 @@
  
   <div class="policy-section" id="s2">
     <h2><span class="section-num">2.</span> Membership Tiers &amp; Fees</h2>
-    <p>Sparked Connection offers three membership tiers, each with different terms:</p>
+    <p>Sparked Connection offers the following memberships, each with different terms:</p>
     <ul class="policy-list">
-      <li><strong>Bronze (Free)</strong> — no fee is charged; no refund applies</li>
+      <li><strong>Sparked Singles Club &ndash; Bronze (Free)</strong> — no fee is charged; no refund applies</li>
+      <li><strong>Singles Network Membership (Free)</strong> — our friendship, networking and coworking community; no fee is charged; no refund applies</li>
       <li><strong>Gold (£1,500)</strong> — 12-month active membership where Sparked Connection will use reasonable endeavours to provide a minimum of 5 Agreed Introductions, subject to eligibility, responsiveness, active participation, and suitable match availability</li>
       <li><strong>Platinum (£2,800)</strong> — two simultaneous 12-month Gold memberships, each receiving the Gold membership service, with priority matching and a dedicated matchmaker</li>
     </ul>
@@ -594,7 +662,7 @@
     <p>Sparked Connection will use reasonable endeavours to provide Gold and Platinum members with a minimum of <strong>5 Agreed Introductions</strong> during the 12-month Membership Period, subject to the Client remaining eligible, responsive, and actively engaged in the service.</p>
     <p>Introductions are subject to:</p>
     <ul class="policy-list">
-      <li>The reasonable availability of suitable matches within or beyond the Singles Network</li>
+      <li>The reasonable availability of suitable matches within or beyond the Sparked Singles Club</li>
       <li>Mutual willingness and agreement by both parties to be introduced</li>
       <li>The Client's active participation, availability, and responsiveness throughout the Membership Period</li>
     </ul>
@@ -606,7 +674,7 @@
     </ul>
     <div class="callout">
       <strong>Please note</strong>
-      Bronze members are part of our Singles Network but are not entitled to a guaranteed minimum number of introductions. Unused introductions do not entitle any Client to a refund.
+      Singles Club (Bronze) members are not entitled to a guaranteed minimum number of introductions. Unused introductions do not entitle any Client to a refund.
     </div>
   </div>
 
@@ -660,12 +728,13 @@
   <div class="section-divider"></div>
  
   <div class="policy-section" id="s11">
-    <h2><span class="section-num">11.</span> Optional Member Events</h2>
+    <h2><span class="section-num">11.</span> Member Events &amp; Coworking Days</h2>
     <p>From time to time, Sparked Connection may offer optional in-person or online Member Events, which may be free or ticketed. These events are an additional benefit and do not form part of the core contracted matchmaking service.</p>
     <p>Event availability, format, and pricing are at Sparked Connection's discretion and may change or be withdrawn at any time. Access to events, including VIP access for Gold and Platinum members, is subject to space, eligibility, and suitability, and is not guaranteed.</p>
     <div class="callout">
-      Fees paid for ticketed events are separate from membership fees and are non-refundable except where an event is cancelled by Sparked Connection or as required by law. The unavailability or cancellation of an event does not entitle a Client to a refund of their membership fee.
+      Fees paid for ticketed events and Coworking Days are separate from membership fees and are non-refundable except where the event or day is cancelled by Sparked Connection or as required by law. The unavailability or cancellation of an event does not entitle a Client to a refund of their membership fee.
     </div>
+    <p>If we cancel an event or Coworking Day, you will receive a full refund of the fee you paid for it. The 14-day cooling-off period does not apply to tickets for leisure events on a specific date. Coworking Day bookings follow the cancellation terms shown when you book.</p>
   </div>
  
   <div class="section-divider"></div>
