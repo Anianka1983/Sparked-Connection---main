@@ -1433,7 +1433,7 @@
 <div class="upload-box" id="upload-box" onclick="document.getElementById('photo-upload').click();">
 <div class="upload-icon">📷</div>
 <div class="upload-title">Upload your photos</div>
-<div class="upload-sub">Minimum 1 photo required · Up to 4 photos · JPEG or PNG, 5MB max per photo</div>
+<div class="upload-sub">Minimum 1 photo required · Up to 4 photos · JPEG or PNG · photos are resized automatically for a quick upload</div>
 <div class="upload-btn">Choose Photos</div>
 </div>
 <input accept="image/*" class="upload-input" id="photo-upload" multiple="" name="photos" type="file"/>
@@ -1942,11 +1942,20 @@
         resolve(true);
       };
 
-      // We can't read the iframe's (cross-origin) response, so this is fire-and-forget:
-      // the load event firing (or the fallback timeout) just marks the post as sent.
-      iframe.addEventListener('load', finish, { once: true });
-      setTimeout(finish, 6000);
+      // We can't read the iframe's (cross-origin) response, but its load event only fires
+      // once FormBold has received the whole upload and replied. Previously we gave up
+      // waiting after 6 seconds and showed the success screen - so on a slow connection
+      // people could close the page while their photos were still uploading, and the
+      // submission never arrived. Now we wait for the upload to finish (up to 2 minutes).
+      let submitted = false;
+      iframe.addEventListener('load', function onLoad() {
+        if (!submitted) return; // ignore the empty iframe's own initial load
+        iframe.removeEventListener('load', onLoad);
+        finish();
+      });
+      setTimeout(finish, 120000);
 
+      submitted = true;
       tempForm.submit();
     });
   }
@@ -2065,8 +2074,12 @@
 
     if (submitBtn) {
       submitBtn.disabled = true;
-      submitBtn.innerHTML = 'Securely submitting…';
+      submitBtn.innerHTML = selectedPhotos.length
+        ? 'Uploading your profile and photos – please keep this page open…'
+        : 'Securely submitting…';
     }
+    const warnBeforeLeaving = (ev) => { ev.preventDefault(); ev.returnValue = ''; };
+    window.addEventListener('beforeunload', warnBeforeLeaving);
 
     const results = {
       formbold: false,
@@ -2174,6 +2187,7 @@
     }
 
     if (!results.formbold && !results.formspree && !results.formsubmit && !results.crm && !results.googleSheets) {
+      window.removeEventListener('beforeunload', warnBeforeLeaving);
       showErrorSummary('Sorry, the form could not be submitted. Please try again, or email hello@sparkedconnection.com directly.');
       if (submitBtn) {
         submitBtn.disabled = false;
@@ -2182,6 +2196,7 @@
       return;
     }
 
+    window.removeEventListener('beforeunload', warnBeforeLeaving);
     form.style.display = 'none';
     document.querySelector('.progress-bar')?.style.setProperty('display', 'none');
     const successTimingMsg = document.getElementById('success-timing-msg');
@@ -2470,7 +2485,14 @@
   // Photo upload: accumulate across multiple picker opens, cap at 4, show thumbnails
   const MAX_PHOTOS = 4;
   let MIN_PHOTOS = 2;
-  const MAX_FILE_SIZE_MB = 5; // FormBold's documented per-file cap on the Pro plan
+  const MAX_FILE_SIZE_MB = 5; // hard ceiling per photo (well under FormBold's per-file limit on paid plans)
+  // Every photo is resized to roughly this size before upload. Keeping each photo small
+  // keeps the whole submission fast on mobile data and well inside FormBold's limits,
+  // and inside the ~4.5MB request limit of our own CRM's photo upload.
+  const TARGET_PHOTO_BYTES = 1 * 1024 * 1024;   // ~1MB per photo
+  const MAX_TOTAL_PHOTO_BYTES = 4 * 1024 * 1024; // ~4MB for all photos together
+  const PHOTO_MAX_DIMENSION = 1600;               // longest edge in pixels
+  const ALLOWED_PHOTO_TYPES = ['image/jpeg','image/jpg','image/png','image/webp','image/heic','image/heif',''];
   let selectedPhotos = [];
 
   // Modern phone cameras routinely produce 8-15MB photos, well over FormBold's
@@ -2501,6 +2523,8 @@
       canvas.width = width;
       canvas.height = height;
       const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#ffffff'; // avoid black backgrounds when converting transparent PNGs to JPEG
+      ctx.fillRect(0, 0, width, height);
       ctx.drawImage(img, 0, 0, width, height);
 
       let quality = 0.85;
@@ -2580,7 +2604,7 @@
   function updatePhotoRequirement(wantsIntroductions) {
     MIN_PHOTOS = wantsIntroductions ? 2 : 1;
     if (uploadSubEl) {
-      uploadSubEl.textContent = `Minimum ${MIN_PHOTOS} photo${MIN_PHOTOS > 1 ? 's' : ''} required · Up to ${MAX_PHOTOS} photos · JPEG or PNG · large photos are resized automatically`;
+      uploadSubEl.textContent = `Minimum ${MIN_PHOTOS} photo${MIN_PHOTOS > 1 ? 's' : ''} required · Up to ${MAX_PHOTOS} photos · JPEG or PNG · photos are resized automatically for a quick upload`;
     }
     updatePhotoMeta();
   }
@@ -2607,21 +2631,35 @@
       const maxBytes = MAX_FILE_SIZE_MB * 1024 * 1024;
       const oversized = [];
       const resized = [];
+      const wrongType = [];
+      const overTotal = [];
+      const totalBytes = () => selectedPhotos.reduce((sum, f) => sum + f.size, 0);
 
       // Sequential (not Promise.all) so the photo grid fills in the order
       // people picked their photos, and so we don't kick off several
       // simultaneous canvas compressions on lower-end phones.
       for (const file of incoming) {
+        if (!ALLOWED_PHOTO_TYPES.includes((file.type || '').toLowerCase()) && !/\.(jpe?g|png|webp|heic|heif)$/i.test(file.name)) {
+          wrongType.push(file.name);
+          continue;
+        }
         let usableFile = file;
-        if (file.size > maxBytes) {
-          const shrunk = await compressImageFile(file, maxBytes);
+        // Resize anything over ~1MB (most phone photos) so the upload stays quick and reliable.
+        if (file.size > TARGET_PHOTO_BYTES) {
+          const shrunk = await compressImageFile(file, TARGET_PHOTO_BYTES, PHOTO_MAX_DIMENSION);
           if (shrunk) {
             usableFile = shrunk;
             resized.push(file.name);
+          } else if (file.size <= maxBytes && /^image\/(jpe?g|png)$/i.test(file.type || '')) {
+            usableFile = file; // couldn't shrink, but small enough to send as it is
           } else {
             oversized.push(file.name);
             continue;
           }
+        }
+        if (totalBytes() + usableFile.size > MAX_TOTAL_PHOTO_BYTES) {
+          overTotal.push(file.name);
+          continue;
         }
         const exists = selectedPhotos.some(f => f.name === usableFile.name && f.size === usableFile.size);
         if (!exists && selectedPhotos.length < MAX_PHOTOS) {
@@ -2639,10 +2677,14 @@
         const oldInfo = field.querySelector('.field-info-message');
         if (oldInfo) oldInfo.remove();
       }
-      if (oversized.length && field) {
-        addFieldMessage(field, `${oversized.length === 1 ? 'This photo is' : 'These photos are'} too large to upload, even after resizing: ${oversized.join(', ')}. Please choose a smaller file.`);
+      const problems = [];
+      if (wrongType.length) problems.push(`${wrongType.join(', ')} ${wrongType.length === 1 ? 'is not' : 'are not'} a supported photo type. Please use JPEG or PNG photos.`);
+      if (oversized.length) problems.push(`${oversized.length === 1 ? 'This photo is' : 'These photos are'} too large to upload, even after resizing: ${oversized.join(', ')}. Please choose a smaller photo, or take a screenshot of it and upload that instead.`);
+      if (overTotal.length) problems.push(`Your photos together are too large to send: ${overTotal.join(', ')} could not be added. Please remove a photo or choose smaller ones.`);
+      if (problems.length && field) {
+        addFieldMessage(field, problems.join(' '));
       } else if (resized.length && field) {
-        addFieldInfoMessage(field, `${resized.length === 1 ? 'One photo was' : `${resized.length} photos were`} automatically resized to fit the ${MAX_FILE_SIZE_MB}MB limit - no action needed.`);
+        addFieldInfoMessage(field, `${resized.length === 1 ? 'Your photo was' : `${resized.length} photos were`} resized automatically so your profile uploads quickly - no action needed.`);
       }
     });
   }
