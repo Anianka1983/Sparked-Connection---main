@@ -1362,6 +1362,13 @@ nav.fixed.top-0{top:var(--promo-h)!important}
 
 </style>
 <style id="amy-hello-width">#amy-hello{max-width:172px!important}</style>
+<style id="sc-tag-highlight">
+.sc-hero-tag .sc-tw{font-style:inherit;position:relative;display:inline-block;opacity:.62;transition:color .9s ease,opacity .9s ease,text-shadow .9s ease,-webkit-text-stroke-color .9s ease}
+.sc-hero-tag .sc-tw::after{content:"";position:absolute;left:6%;right:6%;bottom:-5px;height:1.5px;border-radius:2px;background:linear-gradient(90deg,transparent,#e58fb0 25%,#ffd9e6 50%,#e58fb0 75%,transparent);box-shadow:0 0 8px rgba(232,140,175,.7);transform:scaleX(0);transform-origin:center;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.sc-hero-tag .sc-tw.is-on{opacity:1;color:#f4b6cc;-webkit-text-stroke-color:#e58fb0;text-shadow:0 0 10px rgba(240,150,185,.9),0 0 22px rgba(232,120,165,.65),0 0 36px rgba(206,126,152,.45),0 2px 12px rgba(0,0,0,.4)}
+.sc-hero-tag .sc-tw.is-on::after{transform:scaleX(1)}
+@media(prefers-reduced-motion:reduce){.sc-hero-tag .sc-tw,.sc-hero-tag .sc-tw::after{transition:none}}
+</style>
 </head>
 
 <body>
@@ -1569,9 +1576,11 @@ nav.fixed.top-0{top:var(--promo-h)!important}
 <section id="sc-hero" class="relative min-h-[85vh] flex items-center justify-center overflow-hidden pt-20">
 
 <div class="absolute inset-0">
-<img alt="Happy couple sharing a joyful moment together" class="w-full h-full object-cover object-[center_15%]" src="images/img-01.jpg"/>
-<div class="absolute inset-0 bg-foreground/40">
-</div>
+<video id="sc-hero-video" class="w-full h-full object-cover" autoplay muted loop playsinline preload="auto" poster="images/hero-video-v4-poster.jpg" aria-hidden="true" style="object-position:center 35%"><source src="images/hero-video-v4.mp4" type="video/mp4"></video>
+<script>(function(){var v=document.getElementById('sc-hero-video');if(!v||!window.matchMedia||!matchMedia('(max-width: 767px)').matches)return;
+// Phones: use the portrait version, which shows each scene's full width (fully zoomed out)
+v.poster='images/hero-video-v4-phone-poster.jpg';v.style.objectPosition='center center';v.querySelector('source').src='images/hero-video-v4-phone.mp4';v.load();var p=v.play();if(p&&p.catch)p.catch(function(){});})();</script>
+<div class="absolute inset-0" style="background:rgba(30,45,79,.55)"></div>
 </div>
 <div class="container mx-auto px-4 py-16 md:py-24 relative z-10">
 <div class="max-w-4xl mx-auto text-center">
@@ -1604,7 +1613,7 @@ nav.fixed.top-0{top:var(--promo-h)!important}
 .sc-hero-logo img{display:block;margin:0 auto;width:min(560px,80vw);height:auto;filter:drop-shadow(0 4px 22px rgba(0,0,0,.35))}
 @media(max-width:640px){.sc-hero-logo img{width:min(352px,74vw)}}
 </style>
-<p class="sc-hero-tag animate-fade-in-up" style="animation-delay:0.05s">Matchmaking <span aria-hidden="true">&middot;</span> Events <span aria-hidden="true">&middot;</span> Coworking</p>
+<p class="sc-hero-tag animate-fade-in-up" style="animation-delay:0.05s"><i class="sc-tw is-on">Matchmaking</i> <span aria-hidden="true">&middot;</span> <i class="sc-tw">Events</i> <span aria-hidden="true">&middot;</span> <i class="sc-tw">Coworking</i></p>
 
 <style id="sc-logo-wrap-css">
 .sc-logo-wrap{position:relative;top:-27px;width:min(479px,68.4vw);margin:-6px auto 6px}
@@ -3467,5 +3476,10 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
 </script>
 <!-- ===== /AMY CHAT WIDGET ===== -->
 
+<script>(function(){var v=document.getElementById('sc-hero-video');var w=document.querySelectorAll('.sc-hero-tag .sc-tw');if(!v||w.length<3)return;
+// Clip boundaries in seconds: 0-18 matchmaking, 18-41.6 events, 41.6-end coworking
+var cuts=[18,41.6],cur=0;function set(i){if(i===cur)return;cur=i;w.forEach(function(el,k){el.classList.toggle('is-on',k===i)})}
+function tick(){var t=v.currentTime;set(t<cuts[0]?0:(t<cuts[1]?1:2));}
+v.addEventListener('timeupdate',tick);v.addEventListener('seeked',tick);})();</script>
 </body>
 </html>
