@@ -107,7 +107,7 @@
    "name": "Can I reschedule or cancel?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "You can reschedule free of charge up to 24 hours before your session using the link in your confirmation email. You also have a 14-day right to cancel for a full refund, as long as the session hasn't taken place. If you ask for a session within those 14 days and it goes ahead, you can no longer cancel it. Outside the 14 days, cancellations or no-shows with less than 24 hours' notice are not refunded. The full details are in our Terms & Conditions."
+    "text": "You can reschedule free of charge up to 24 hours before your session by replying to your confirmation email. You also have a 14-day right to cancel for a full refund, as long as the session hasn't taken place. If you ask for a session within those 14 days and it goes ahead, you can no longer cancel it. Outside the 14 days, cancellations or no-shows with less than 24 hours' notice are not refunded. The full details are in our Terms & Conditions."
    }
   },
   {
@@ -267,6 +267,25 @@
     .bk iframe{flex:1;border:0;width:100%}
     .bk-foot{padding:10px 18px;font-size:.85rem;color:var(--muted);border-top:1px solid var(--sand)}
     .bk-soon{padding:40px 28px;text-align:center;color:var(--muted)}
+    .bk-step{padding:18px 20px;overflow:auto;flex:1}
+    .bk-lbl{font-family:var(--label);text-transform:uppercase;letter-spacing:.14em;font-size:.76rem;font-weight:700;color:var(--rose-deep);margin:4px 0 10px}
+    .bk-lbl span{text-transform:none;letter-spacing:0;color:var(--muted);font-weight:400}
+    .bk-days{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:14px}
+    .bk-day,.bk-time{border:1px solid var(--sand);background:#fff;border-radius:12px;padding:9px 12px;font:500 .92rem var(--sans);color:var(--navy);cursor:pointer;white-space:nowrap}
+    .bk-day.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+    .bk-day:hover,.bk-time:hover{border-color:var(--rose)}
+    .bk-times{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+    .bk-form label{display:block;font-size:.92rem;font-weight:600;color:var(--navy);margin:0 0 12px}
+    .bk-form label span{font-weight:400;color:var(--muted)}
+    .bk-form input:not([type=checkbox]),.bk-form textarea{display:block;width:100%;margin-top:5px;border:1px solid #d9cfc4;border-radius:10px;padding:10px 12px;font:400 1rem var(--sans);color:var(--ink);background:#fff}
+    .bk-form .bk-check{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:.9rem;color:var(--ink)}
+    .bk-form .bk-check input{margin-top:4px;width:18px;height:18px;flex:none}
+    .bk-hp{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important}
+    .bk-pick{background:var(--cream);border-radius:12px;padding:12px 14px;margin:0 0 16px}
+    .bk-link{background:none;border:0;color:var(--rose-deep);text-decoration:underline;cursor:pointer;font:inherit;padding:0 0 0 6px}
+    .bk-err{color:#a3243b;font-size:.92rem;min-height:1em;margin:4px 0 10px}
+    .bk-small{font-size:.85rem;color:var(--muted);margin:12px 0 0}
+
 
     @media(max-width:900px){
       section{padding:58px 0}
@@ -532,32 +551,34 @@
       <p class="lede">Each session is a video call with me. You'll leave with specific changes to make, written down so you don't have to remember them.</p>
 
       <!--
-        ===================== EDIT PRICES AND BOOKING LINKS HERE =====================
-        This one block controls the service cards, the starter pack, Real Talk and the
-        prices Google sees. Replace each BOOKING_URL_... with the link to its own event
-        type in Cal.com or Calendly (with Stripe payment switched on).
-        ==============================================================================
+        ===================== EDIT PRICES HERE =====================
+        This block controls the session cards, Real Talk, the starter pack and the
+        prices Google sees. Each "book" id must match a session in the booking script
+        (Google Apps Script), which holds the Spot payment links and checks your calendar.
+        If you change a price here, change it in the script too.
+        ============================================================
       -->
       <script type="application/json" id="coaching-config">
       {
+        "bookingEndpoint": "https://script.google.com/macros/s/AKfycbxvBiYxFjTWjB8t-kRDWNEzjXOiXaQKQxTxskZI4oju79G-3IntTn3rL3relD4i-g6hPg/exec",
         "currency": "GBP",
         "symbol": "£",
         "services": [
           { "id": "profile-review", "name": "Dating Profile Review",
             "desc": "I go through your photos, bio and prompts the way a potential match would, then tell you what's working and what to rewrite. I read profiles every week, so I know what makes someone stop scrolling.",
-            "options": [ { "minutes": 45, "price": 75, "url": "BOOKING_URL_PROFILE_REVIEW" } ] },
+            "options": [ { "minutes": 45, "price": 75, "book": "profile-review-45" } ] },
           { "id": "confidence", "name": "Dating Confidence & Conversation",
             "desc": "For first-date nerves, how you talk about yourself and how you come across on the night. We work on the things people mention to me in their feedback, which are rarely the things you're worrying about.",
-            "options": [ { "minutes": 30, "price": 45, "url": "BOOKING_URL_CONFIDENCE_30" }, { "minutes": 60, "price": 80, "url": "BOOKING_URL_CONFIDENCE_60" } ] },
+            "options": [ { "minutes": 30, "price": 45, "book": "confidence-30" }, { "minutes": 60, "price": 80, "book": "confidence-60" } ] },
           { "id": "messaging", "name": "Texting & Messaging",
             "desc": "Openers that get a reply, keeping a conversation going once it starts, and knowing when to suggest meeting before the chat runs out of steam.",
-            "options": [ { "minutes": 30, "price": 45, "url": "BOOKING_URL_TEXTING" } ] },
+            "options": [ { "minutes": 30, "price": 45, "book": "messaging-30" } ] },
           { "id": "style", "name": "Style & First Impressions",
             "desc": "Wardrobe, grooming and presence for dates. Practical changes that suit the person you already are, with a shortlist you can act on that week.",
-            "options": [ { "minutes": 30, "price": 45, "url": "BOOKING_URL_STYLE" } ] }
+            "options": [ { "minutes": 30, "price": 45, "book": "style-30" } ] }
         ],
-        "realTalk": { "name": "Real Talk", "minutes": 30, "price": 45, "url": "BOOKING_URL_REAL_TALK" },
-        "starterPack": { "name": "3-session starter pack", "price": 120, "note": "Any three 30-minute sessions, booked one at a time.", "url": "BOOKING_URL_STARTER_PACK" }
+        "realTalk": { "name": "Real Talk", "minutes": 30, "price": 45, "book": "real-talk-30" },
+        "starterPack": { "name": "3-session starter pack", "price": 120, "note": "Any three 30-minute sessions within 3 months. Book the first one here and I'll email you a code for the other two.", "book": "starter-pack" }
       }
       </script>
 
@@ -566,7 +587,7 @@
       <noscript><p class="member-note">Our session list needs JavaScript to display. Email <a href="mailto:hello@sparkedconnection.com">hello@sparkedconnection.com</a> and I'll send you prices and booking links.</p></noscript>
 
       <p class="member-note">Already a Gold or Platinum member? Dating coaching is part of your membership, so message me directly rather than booking here.</p>
-      <p class="consent-note">If your session falls within 14 days of booking, the booking form will ask you to confirm you'd like it to go ahead during your cancellation period. See the <a href="/terms-and-conditions/#coaching">coaching terms</a>.</p>
+      <p class="consent-note">Payment is by secure bank transfer. If your session falls within 14 days of booking, the form will ask you to confirm you'd like it to go ahead during your cancellation period. See the <a href="/terms-and-conditions/#coaching">coaching terms</a>.</p>
     </div>
   </section>
 
@@ -577,7 +598,7 @@
       <h2 id="how-title">From booking to your first session</h2>
       <div class="steps">
         <div class="step"><div class="n" aria-hidden="true">1</div><h3>Choose a session</h3><p>Pick the one that matches what you're stuck on. If you're not sure, a profile review is a good place to start.</p></div>
-        <div class="step"><div class="n" aria-hidden="true">2</div><h3>Book and pay online</h3><p>Choose a time that suits you in my calendar and pay securely by card. You'll get a confirmation email straight away.</p></div>
+        <div class="step"><div class="n" aria-hidden="true">2</div><h3>Pick a time and pay</h3><p>Choose a time from my live calendar. I'll email you a secure link to pay by bank transfer, and confirm your session as soon as it arrives.</p></div>
         <div class="step"><div class="n" aria-hidden="true">3</div><h3>Meet me on video</h3><p>Your confirmation includes the video link. Bring your questions, and your phone if we're looking at your dating profile.</p></div>
       </div>
     </div>
@@ -612,7 +633,7 @@
       <div class="faq-list">
         <details><summary>Is this therapy?</summary><p>No. Dating coaching is practical, forward-looking help with dating. It isn't therapy or counselling, and I'm not a mental health professional. If you're finding things hard emotionally, please speak to your GP or a counsellor registered with the BACP (British Association for Counselling and Psychotherapy). You can search for one at <a href="https://www.bacp.co.uk/search/Therapists" target="_blank" rel="noopener">bacp.co.uk</a>.</p></details>
         <details><summary>How are sessions held?</summary><p>Online, by video call. Your confirmation email includes the link. Find somewhere quiet with a steady connection. For a profile review, have your dating app open or send me screenshots before we meet.</p></details>
-        <details><summary>Can I reschedule or cancel?</summary><p>You can reschedule free of charge up to 24 hours before your session using the link in your confirmation email. You also have a 14-day right to cancel for a full refund, as long as the session hasn't taken place. If you ask for a session within those 14 days and it goes ahead, you can no longer cancel it. Outside the 14 days, cancellations or no-shows with less than 24 hours' notice are not refunded. The full details are in our <a href="/terms-and-conditions/#coaching">Terms &amp; Conditions</a>.</p></details>
+        <details><summary>Can I reschedule or cancel?</summary><p>You can reschedule free of charge up to 24 hours before your session by replying to your confirmation email. You also have a 14-day right to cancel for a full refund, as long as the session hasn't taken place. If you ask for a session within those 14 days and it goes ahead, you can no longer cancel it. Outside the 14 days, cancellations or no-shows with less than 24 hours' notice are not refunded. The full details are in our <a href="/terms-and-conditions/#coaching">Terms &amp; Conditions</a>.</p></details>
         <details><summary>Is it confidential?</summary><p>Yes. What you tell me stays between us. Sessions are not recorded. I keep short notes so I can pick up where we left off if you book again, and they're stored securely and handled as described in our <a href="/privacy-notice/">Privacy Notice</a>.</p></details>
         <details><summary>Can coaching lead to matchmaking membership?</summary><p>It can if you'd like it to, and there's no pressure either way. Some people find one or two sessions are all they need. Others decide they'd rather I did the searching. If that's you, <a href="https://sparkedconnection.com/enquiry/">book a free matchmaking consultation</a> and we'll talk about whether membership is right for you.</p></details>
       </div>
@@ -665,20 +686,20 @@
   var cfg=JSON.parse(document.getElementById('coaching-config').textContent);
   var sym=cfg.symbol;
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
-  function bookBtn(url,label,title){return '<button type="button" class="btn btn-primary" data-book="'+esc(url)+'" data-title="'+esc(title)+'">'+label+'</button>';}
+  function bookBtn(id,label,title){return '<button type="button" class="btn btn-primary" data-book="'+esc(id)+'" data-title="'+esc(title)+'">'+label+'</button>';}
   var grid=document.getElementById('svc-grid'),html='';
   cfg.services.forEach(function(s){
     html+='<article class="svc" id="'+esc(s.id)+'"><h3>'+esc(s.name)+'</h3><p class="desc">'+esc(s.desc)+'</p><div class="opts">';
     s.options.forEach(function(o){
-      html+='<div class="opt"><span class="meta"><b>'+sym+o.price+'</b>'+o.minutes+' min</span>'+bookBtn(o.url,'Book <span class="sr" style="position:absolute;left:-9999px">'+esc(s.name)+', '+o.minutes+' minutes</span>',s.name+' · '+o.minutes+' min')+'</div>';
+      html+='<div class="opt"><span class="meta"><b>'+sym+o.price+'</b>'+o.minutes+' min</span>'+bookBtn(o.book,'Book <span class="sr" style="position:absolute;left:-9999px">'+esc(s.name)+', '+o.minutes+' minutes</span>',s.name+' · '+o.minutes+' min')+'</div>';
     });
     html+='</div></article>';
   });
   grid.innerHTML=html;
   var rt=cfg.realTalk,sp=cfg.starterPack;
   document.getElementById('svc-extras').innerHTML=
-    '<div class="extra"><p><strong>Need to talk something through?</strong> '+esc(rt.name)+' sessions, '+sym+rt.price+' / '+rt.minutes+' min.<small>This is coaching, not therapy or counselling.</small></p>'+bookBtn(rt.url,'Book Real Talk',rt.name+' · '+rt.minutes+' min')+'</div>'+
-    '<div class="extra"><p><strong>'+esc(sp.name)+', '+sym+sp.price+'</strong><small>'+esc(sp.note)+'</small></p>'+bookBtn(sp.url,'Buy the pack',sp.name)+'</div>';
+    '<div class="extra"><p><strong>Need to talk something through?</strong> '+esc(rt.name)+' sessions, '+sym+rt.price+' / '+rt.minutes+' min.<small>This is coaching, not therapy or counselling.</small></p>'+bookBtn(rt.book,'Book Real Talk',rt.name+' · '+rt.minutes+' min')+'</div>'+
+    '<div class="extra"><p><strong>'+esc(sp.name)+', '+sym+sp.price+'</strong><small>'+esc(sp.note)+'</small></p>'+bookBtn(sp.book,'Buy the pack',sp.name)+'</div>';
 
   /* Offers for Google, generated from the same config */
   var offers=[];
@@ -689,22 +710,72 @@
   ld.textContent=JSON.stringify({"@context":"https://schema.org","@type":"OfferCatalog","@id":"https://sparkedconnection.com/dating-coaching/#offers","name":"Dating coaching sessions","itemListElement":offers});
   document.head.appendChild(ld);
 
-  /* Booking modal: opens the Cal.com or Calendly event type in an iframe */
+  /* Booking: own calendar picker. Availability comes from Anna's Google Calendar via the booking script. */
   var bk=document.getElementById('bk'),body=document.getElementById('bk-body'),foot=document.getElementById('bk-foot'),ttl=document.getElementById('bk-title'),last=null;
-  function close(){bk.classList.remove('open');body.innerHTML='';if(last)last.focus();}
-  document.addEventListener('click',function(e){
-    var b=e.target.closest('[data-book]');if(!b)return;
-    last=b;var url=b.getAttribute('data-book');ttl.textContent=b.getAttribute('data-title');
-    if(!/^https:\/\//.test(url)){
-      body.innerHTML='<div class="bk-soon"><p>Online booking for this session opens very soon.</p><p>In the meantime, email <a href="mailto:hello@sparkedconnection.com?subject='+encodeURIComponent('Coaching: '+b.getAttribute('data-title'))+'">hello@sparkedconnection.com</a> and I\'ll find you a time.</p></div>';
-      foot.textContent='';
-    } else {
-      var src=url+(url.indexOf('?')>-1?'&':'?')+'embed=true';
-      body.innerHTML='<iframe src="'+esc(src)+'" title="Booking calendar for '+esc(b.getAttribute('data-title'))+'" loading="lazy" allow="payment"></iframe>';
-      foot.innerHTML='Calendar not loading? <a href="'+esc(url)+'" target="_blank" rel="noopener">Open booking in a new tab</a>.';
-    }
-    bk.classList.add('open');document.getElementById('bk-close').focus();
+  var API=cfg.bookingEndpoint,state={};
+  function close(){bk.classList.remove('open');body.innerHTML='';foot.innerHTML='';if(last)last.focus();}
+  function fallback(title){body.innerHTML='<div class="bk-soon"><p>Online booking for this session opens very soon.</p><p>In the meantime, email <a href="mailto:hello@sparkedconnection.com?subject='+encodeURIComponent('Coaching: '+title)+'">hello@sparkedconnection.com</a> and I\'ll find you a time.</p></div>';}
+  function msg(t){return '<div class="bk-soon"><p>'+t+'</p></div>';}
+  function open(id,title){
+    state={id:id,title:title};ttl.textContent=title;bk.classList.add('open');document.getElementById('bk-close').focus();foot.innerHTML='';
+    if(!/^https:\/\//.test(API)){fallback(title);return;}
+    body.innerHTML=msg('Loading available times...');
+    fetch(API+'?action=slots&service='+encodeURIComponent(id)).then(function(r){return r.json();}).then(function(d){
+      if(!d.ok||!d.open){fallback(title);return;}
+      if(!d.days.length){body.innerHTML=msg('There are no free times in the next four weeks. Please email <a href="mailto:hello@sparkedconnection.com">hello@sparkedconnection.com</a> and I\'ll fit you in.');return;}
+      state.d=d;renderTimes(0);
+    }).catch(function(){fallback(title);});
+  }
+  function renderTimes(di){
+    var d=state.d,h='<div class="bk-step"><p class="bk-lbl">1. Choose a day</p><div class="bk-days" role="listbox" aria-label="Available days">';
+    d.days.forEach(function(x,k){h+='<button type="button" class="bk-day'+(k===di?' on':'')+'" data-day="'+k+'" aria-selected="'+(k===di)+'">'+esc(x.label)+'</button>';});
+    h+='</div><p class="bk-lbl">2. Choose a time <span>(UK time)</span></p><div class="bk-times">';
+    d.days[di].times.forEach(function(t){h+='<button type="button" class="bk-time" data-start="'+esc(t.start)+'" data-label="'+esc(d.days[di].label+', '+t.label)+'">'+esc(t.label)+'</button>';});
+    h+='</div></div>';body.innerHTML=h;
+    foot.innerHTML=d.minutes+'-minute session by Google Meet. Price £'+d.price+'.';
+  }
+  function renderForm(start,label){
+    state.start=start;state.label=label;
+    var within14=new Date(start).getTime()-Date.now()<14*86400000;
+    var pack=state.id!=='starter-pack'&&state.d.minutes===30;
+    body.innerHTML='<form class="bk-step bk-form" id="bk-form" novalidate>'+
+      '<p class="bk-pick"><b>'+esc(state.title)+'</b><br>'+esc(label)+' (UK time) <button type="button" class="bk-link" id="bk-back">Change</button></p>'+
+      '<label>Your name<input name="name" autocomplete="name" required></label>'+
+      '<label>Email<input name="email" type="email" autocomplete="email" required></label>'+
+      '<label>Phone <span>(optional)</span><input name="phone" type="tel" autocomplete="tel"></label>'+
+      '<label>What would you like help with? <span>(optional)</span><textarea name="notes" rows="3"></textarea></label>'+
+      (pack?'<label>Starter pack code <span>(if you have one)</span><input name="packCode" autocomplete="off"></label>':'')+
+      '<input name="website" tabindex="-1" autocomplete="off" class="bk-hp" aria-hidden="true">'+
+      '<label class="bk-check"><input type="checkbox" name="agreeTerms" required> I agree to the <a href="/terms-and-conditions/#coaching" target="_blank" rel="noopener">coaching terms</a> and understand this is coaching, not therapy.</label>'+
+      (within14?'<label class="bk-check"><input type="checkbox" name="expressRequest" required> I ask for my session to take place within the 14-day cancellation period. I understand I will lose my right to cancel once it has been delivered.</label>':'')+
+      '<p class="bk-err" id="bk-err" role="alert"></p>'+
+      '<button class="btn btn-primary" type="submit" style="width:100%">Book and get my payment link</button>'+
+      '<p class="bk-small">I\'ll hold this time for you and email you a secure link to pay £'+state.d.price+' by bank transfer. Your session is confirmed once payment arrives.</p></form>';
+    document.getElementById('bk-back').addEventListener('click',function(){renderTimes(state.di||0);});
+    body.querySelector('input[name=name]').focus();
+    document.getElementById('bk-form').addEventListener('submit',submit);
+  }
+  function submit(e){
+    e.preventDefault();var f=e.target,err=document.getElementById('bk-err');err.textContent='';
+    var data={action:'book',service:state.id,start:state.start,name:f.name.value,email:f.email.value,phone:f.phone.value,notes:f.notes.value,
+      packCode:f.packCode?f.packCode.value:'',website:f.website.value,agreeTerms:f.agreeTerms.checked,expressRequest:f.expressRequest?f.expressRequest.checked:false};
+    if(!data.name.trim()||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.email.trim())){err.textContent='Please enter your name and a valid email address.';return;}
+    if(!data.agreeTerms){err.textContent='Please accept the coaching terms.';return;}
+    if(f.expressRequest&&!data.expressRequest){err.textContent='Please tick the box about the 14-day cancellation period to book this date.';return;}
+    var btn=f.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='Booking...';
+    fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)}).then(function(r){return r.json();}).then(function(r){
+      if(!r.ok){err.textContent=r.error||'Something went wrong. Please try again.';btn.disabled=false;btn.textContent='Book and get my payment link';return;}
+      if(r.status==='confirmed'){body.innerHTML=msg('<b>You\'re booked.</b><br>'+esc(r.when)+' (UK time). Your Google Meet invite is on its way to '+esc(data.email)+'.');}
+      else{body.innerHTML=msg('<b>Nearly done. Check your email.</b><br>I\'m holding '+esc(r.when)+' (UK time) for you. '+(r.linkSent?'I\'ve sent your secure payment link for £'+r.price+' to '+esc(data.email)+'. Please pay within '+r.holdHours+' hours using reference <b>'+esc(r.id)+'</b>':'I\'ll email your secure payment link for £'+r.price+' to '+esc(data.email)+' shortly. Please use reference <b>'+esc(r.id)+'</b> when you pay')+', and I\'ll send your Google Meet invite as soon as payment arrives.');}
+      foot.innerHTML='Can\'t see the email? Check your spam folder or write to <a href="mailto:hello@sparkedconnection.com">hello@sparkedconnection.com</a>.';
+      if(window.gtag)try{gtag('event','coaching_booking',{service:state.id});}catch(x){}
+    }).catch(function(){err.textContent='We couldn\'t reach the booking system. Please try again or email hello@sparkedconnection.com.';btn.disabled=false;btn.textContent='Book and get my payment link';});
+  }
+  body.addEventListener('click',function(e){
+    var d=e.target.closest('.bk-day');if(d){state.di=+d.getAttribute('data-day');renderTimes(state.di);return;}
+    var t=e.target.closest('.bk-time');if(t){renderForm(t.getAttribute('data-start'),t.getAttribute('data-label'));}
   });
+  document.addEventListener('click',function(e){var b=e.target.closest('[data-book]');if(!b)return;last=b;open(b.getAttribute('data-book'),b.getAttribute('data-title'));});
   document.getElementById('bk-close').addEventListener('click',close);
   bk.addEventListener('click',function(e){if(e.target===bk)close();});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&bk.classList.contains('open'))close();});
