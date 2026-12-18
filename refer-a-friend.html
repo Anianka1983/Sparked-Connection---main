@@ -255,6 +255,11 @@
     @keyframes fade-success { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
     .animate-fade-in-up { animation: fade-in-up 0.6s ease-out forwards; }
   </style>
+<style id="sc-nav-fit">
+/* Nav fit after adding Coaching: menu button up to 1279px, tighter links up to 1535px */
+@media (min-width:768px) and (max-width:1279px){#desktop-nav-links,#desktop-nav-cta{display:none!important}#mobile-menu-toggle{display:flex!important}.mobile-menu-panel.open{display:block!important}}
+@media (min-width:1280px) and (max-width:1535px){#desktop-nav-links{gap:18px!important}#desktop-nav-links a{font-size:.82rem!important}}
+</style>
 </head>
 <body>
 
@@ -270,6 +275,7 @@
       <div id="desktop-nav-links" style="align-items:center;gap:2rem;">
         <a class="nav-link" href="https://sparkedconnection.com/#how-it-works">How It Works</a>
         <a class="nav-link" href="/plans/">Plans</a>
+<a class="nav-link" href="/dating-coaching/">Coaching</a>
         <a class="nav-link" href="https://sparkedconnection.com/#events">Events</a>
         <a class="nav-link" href="https://sparkedconnection.com/the-science/">The Science</a>
         <a class="nav-link" href="https://articles.sparkedconnection.com/" target="_blank" rel="noopener noreferrer">Journal</a>
@@ -296,6 +302,7 @@
 <div class="mobile-menu-panel" id="mobile-menu-panel">
   <a class="mobile-menu-link" href="https://sparkedconnection.com/#how-it-works">How It Works</a>
   <a class="mobile-menu-link" href="/plans/">Plans</a>
+<a class="mobile-menu-link" href="/dating-coaching/">Coaching</a>
   <a class="mobile-menu-link" href="https://sparkedconnection.com/#events">Events</a>
   <a class="mobile-menu-link" href="https://sparkedconnection.com/the-science/">The Science</a>
   <a class="mobile-menu-link" href="https://articles.sparkedconnection.com/" target="_blank" rel="noopener noreferrer">Journal</a>
@@ -479,6 +486,7 @@
       <div class="footer-links">
         <a class="footer-link" href="https://sparkedconnection.com/">Home</a>
         <a class="footer-link" href="/plans/">Plans</a>
+<a class="footer-link" href="/dating-coaching/">Dating Coaching</a>
         <a class="footer-link" href="https://www.sparkedconnection.com/refer-a-friend">Refer a Friend</a>
         <a class="footer-link" href="/privacy-notice/">Privacy Notice</a>
         <a class="footer-link" href="https://articles.sparkedconnection.com/" target="_blank" rel="noopener noreferrer">Journal</a>
