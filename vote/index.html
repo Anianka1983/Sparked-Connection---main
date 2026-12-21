@@ -43,7 +43,12 @@ button.send:disabled{opacity:.5;cursor:not-allowed}
 .thanks{display:none;text-align:center;padding:50px 10px}
 .thanks h2{font-family:"Cormorant Garamond",serif;font-size:2.3rem;color:#1e2d4a;margin:0 0 8px}
 .thanks h2 em{color:#e0a961}
-@media(max-width:520px){.row2{grid-template-columns:1fr}.grid{gap:10px}.card h2{font-size:1.15rem}.card p{font-size:.76rem}}
+.days{margin-top:6px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.day{display:flex;align-items:center;gap:10px;border:2px solid #e0c9a0;border-radius:12px;background:#fff;padding:12px 14px;cursor:pointer;font-size:.95rem;color:#26324a;text-transform:none;letter-spacing:0;margin:0;font-weight:400}
+.day input{width:18px;height:18px;accent-color:#ce7e98;flex:none}
+.day.on{border-color:#e0a961;background:#fff8ec}
+.sub{font-size:.82rem;color:#6b7a91;margin:0 0 4px}
+@media(max-width:520px){.row2,.days{grid-template-columns:1fr}.grid{gap:10px}.card h2{font-size:1.15rem}.card p{font-size:.76rem}}
 </style>
 </head>
 <body>
@@ -58,7 +63,15 @@ button.send:disabled{opacity:.5;cursor:not-allowed}
     <div class="grid" id="grid"></div>
     <p class="hint"><span id="count">0 of 4 ranked</span> &middot; <button type="button" class="reset" id="reset">Start again</button></p>
     <form id="form" novalidate>
-      <div class="row2">
+      <label style="margin-top:0">Which days suit you best for singles events? (tick any)</label>
+      <p class="sub">Choose as many as you like.</p>
+      <div class="days" id="days">
+        <label class="day"><input type="checkbox" value="thu_eve"> Thursday evenings</label>
+        <label class="day"><input type="checkbox" value="fri_eve"> Friday evenings</label>
+        <label class="day"><input type="checkbox" value="sat_day"> Saturday daytime</label>
+        <label class="day"><input type="checkbox" value="sat_eve"> Saturday evenings</label>
+      </div>
+      <div class="row2" style="margin-top:8px">
         <div><label for="fn">First name</label><input type="text" id="fn" autocomplete="given-name"></div>
         <div><label for="em">Email *</label><input type="email" id="em" autocomplete="email" required></div>
       </div>
@@ -107,13 +120,14 @@ button.send:disabled{opacity:.5;cursor:not-allowed}
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){err.textContent='Please enter your email so I know who the vote is from.';return;}
     btn.disabled=true; btn.textContent='Sending...';
     fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
-      first_name:document.getElementById('fn').value.trim(),email:em,ranking:rank,
+      first_name:document.getElementById('fn').value.trim(),email:em,ranking:rank,days:[].map.call(document.querySelectorAll('#days input:checked'),function(i){return i.value;}),
       ideas:document.getElementById('ideas').value.trim(),website:document.getElementById('website').value,form_rendered_at:started
     })}).then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});}).then(function(x){
       if(x.ok){document.getElementById('main').style.display='none';document.getElementById('thanks').style.display='block';window.scrollTo(0,0);}
       else{err.textContent=x.j.error||'Something went wrong. Please try again.';btn.disabled=false;btn.textContent='Send my choices';}
     }).catch(function(){err.textContent='Could not send. Please check your connection and try again.';btn.disabled=false;btn.textContent='Send my choices';});
   });
+  [].forEach.call(document.querySelectorAll('#days input'),function(i){i.addEventListener('change',function(){i.parentNode.classList.toggle('on',i.checked);});});
   paint();
 })();
 </script>
