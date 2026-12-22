@@ -1560,10 +1560,10 @@ nav.fixed.top-0{top:var(--promo-h)!important}
 <section id="sc-hero" class="relative min-h-[85vh] flex items-center justify-center overflow-hidden pt-20">
 
 <div class="absolute inset-0">
-<video id="sc-hero-video" class="w-full h-full object-cover" autoplay muted loop playsinline preload="auto" poster="images/hero-video-v4-poster.jpg" aria-hidden="true" style="object-position:center 35%"><source src="images/hero-video-v4.mp4" type="video/mp4"></video>
+<video id="sc-hero-video" class="w-full h-full object-cover" autoplay muted loop playsinline preload="auto" poster="images/hero-video-v5-poster.jpg" aria-hidden="true" style="object-position:center 35%"><source src="images/hero-video-v5.mp4" type="video/mp4"></video>
 <script>(function(){var v=document.getElementById('sc-hero-video');if(!v||!window.matchMedia||!matchMedia('(max-width: 767px)').matches)return;
 // Phones: use the portrait version, which shows each scene's full width (fully zoomed out)
-v.poster='images/hero-video-v4-phone-poster.jpg';v.style.objectPosition='center center';v.querySelector('source').src='images/hero-video-v4-phone.mp4';v.load();var p=v.play();if(p&&p.catch)p.catch(function(){});})();</script>
+v.poster='images/hero-video-v5-phone-poster.jpg';v.style.objectPosition='center center';v.querySelector('source').src='images/hero-video-v5-phone.mp4';v.load();var p=v.play();if(p&&p.catch)p.catch(function(){});})();</script>
 <div class="absolute inset-0" style="background:rgba(30,45,79,.55)"></div>
 </div>
 <div class="container mx-auto px-4 py-16 md:py-24 relative z-10">
@@ -3534,8 +3534,8 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
 <!-- ===== /AMY CHAT WIDGET ===== -->
 
 <script>(function(){var v=document.getElementById('sc-hero-video');var w=document.querySelectorAll('.sc-hero-tag .sc-tw');if(!v||w.length<3)return;
-// Clip boundaries in seconds: 0-18 matchmaking, 18-41.6 events, 41.6-end coworking
-var cuts=[18,41.6],cur=0;function set(i){if(i===cur)return;cur=i;w.forEach(function(el,k){el.classList.toggle('is-on',k===i)})}
+// Clip boundaries in seconds: 0-22.76 matchmaking, 22.76-46.36 events, 46.36-end coworking
+var cuts=[22.76,46.36],cur=0;function set(i){if(i===cur)return;cur=i;w.forEach(function(el,k){el.classList.toggle('is-on',k===i)})}
 function tick(){var t=v.currentTime;set(t<cuts[0]?0:(t<cuts[1]?1:2));}
 v.addEventListener('timeupdate',tick);v.addEventListener('seeked',tick);})();</script>
 </body>
