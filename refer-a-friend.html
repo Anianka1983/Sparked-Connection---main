@@ -387,9 +387,9 @@
         </div>
       </div>
 
-      <form class="form-content" id="referral-form" action="https://formspree.io/f/xdapybgv" method="POST" novalidate>
+      <form class="form-content" id="referral-form" action="https://formbold.com/s/3jmMq" method="POST" novalidate>
         <input type="hidden" name="_subject" value="New Refer-a-Friend Submission">
-        <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;">
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;">
         <div class="form-section-label"><span>👤</span> Your details</div>
         <div class="form-grid">
           <div class="form-group">
@@ -547,6 +547,16 @@
 
       if (!ok) { var first = form.querySelector('.error'); if (first) first.scrollIntoView({behavior:'smooth',block:'center'}); return; }
 
+      // Spam guard: bots fill the hidden field, submit within seconds, or paste links.
+      var trap = form.querySelector('[name="_gotcha"]').value;
+      var tooFast = (Date.now() - window.__referRenderedAt) < 4000;
+      var linkRe = /(https?:\/\/|www\.|\.(com|net|ru|xyz|top|info|io)\b|youtu|<a\s)/i;
+      var hasLink = [n, rn, ra].some(function(v){ return linkRe.test(v); });
+      if (trap || tooFast || hasLink) {
+        if (hasLink && !trap && !tooFast) { showError('referral-about', 'Please remove any links. Just tell us about them in your own words.'); return; }
+        form.classList.add('hidden'); successState.classList.add('visible'); return; // quietly drop bots
+      }
+
       submitBtn.disabled = true;
       submitBtn.innerHTML = '<span>Sending…</span>';
 
@@ -561,7 +571,7 @@
             referralName: rn, referralEmail: re, referralAbout: ra,
             bestTime: document.getElementById('best-time').value,
             consent: co,
-            website: form.querySelector('[name="website"]').value,
+            website: form.querySelector('[name="_gotcha"]').value,
             form_rendered_at: window.__referRenderedAt
           })
         }).catch(function(){});
