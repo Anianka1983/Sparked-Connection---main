@@ -1147,6 +1147,14 @@
               <span class="consent-text"><strong>Optional:</strong> I would like to hear about future events, offers and news from Sparked Connection by email. I can unsubscribe at any time.</span>
             </label>
           </div>
+          <div class="consent-item" id="field-filming" style="margin-top:12px">
+            <label class="consent-row">
+              <input type="checkbox" id="filming" name="filming_acknowledged" value="Yes" />
+              <span class="consent-box" aria-hidden="true"></span>
+              <span class="consent-text">Photography and filming may take place during the event for our social media and promotional purposes. By purchasing a ticket, you acknowledge and understand that filming and photography may take place. If you'd rather not appear, just tell us on the day. <span class="req">*</span></span>
+            </label>
+            <div class="field-error">Please tick to confirm you have read this.</div>
+          </div>
           <p class="consent-note">We only use your details to manage this event and never share them with third parties without your explicit consent. See our <a href="https://sparkedconnection.com/privacy-notice" target="_blank" rel="noopener noreferrer">Privacy Notice</a>.</p>
         </div>
 
@@ -1288,6 +1296,7 @@ document.querySelectorAll('.toggle-option input[type="radio"]').forEach(function
 });
 
 document.getElementById('terms').addEventListener('change', function () { setError('field-terms', !this.checked); });
+document.getElementById('filming').addEventListener('change', function () { setError('field-filming', !this.checked); });
 
 function setError(fieldId, show) {
   var group = document.getElementById(fieldId);
@@ -1315,6 +1324,7 @@ async function handleSubmit(event) {
   var dobValid = !!dobVal && ageNum !== null && ageNum >= MIN_AGE && ageNum <= 99;
   var termsChecked = document.getElementById('terms').checked;
   var marketingOptIn = document.getElementById('marketing').checked;
+  var filmingChecked = document.getElementById('filming').checked;
   var genderChecked = document.querySelector('input[name="gender"]:checked');
   var lunchChecked = document.querySelector('input[name="lunch"]:checked');
 
@@ -1325,10 +1335,11 @@ async function handleSubmit(event) {
   setError('field-city', !city);
   setError('field-dob', !dobValid);
   setError('field-terms', !termsChecked);
+  setError('field-filming', !filmingChecked);
   setError('field-gender', !genderChecked);
   setError('field-lunch', !lunchChecked);
 
-  var hasError = !firstName || !lastName || !email || !emailRe.test(email) || !phone || !city || !dobValid || !termsChecked || !genderChecked || !lunchChecked;
+  var hasError = !firstName || !lastName || !email || !emailRe.test(email) || !phone || !city || !dobValid || !termsChecked || !filmingChecked || !genderChecked || !lunchChecked;
 
   var note = document.getElementById('form-error-note');
   if (hasError) {
@@ -1356,6 +1367,7 @@ async function handleSubmit(event) {
       informed_of_future_events: marketingOptIn ? 'Yes' : 'No',
       marketing_optin: marketingOptIn ? 'Yes' : 'No',
       terms_accepted: 'Yes',
+      filming_acknowledged: 'Yes',
       terms_accepted_at: new Date().toISOString(),
       terms_version: 'Event Terms & Code of Conduct - House of Dreamers 2027',
       optional_lunch: lunchChecked.value,
