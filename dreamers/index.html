@@ -857,6 +857,11 @@
   ]
 }
   </script>
+<style>
+/* Keep the House of Dreamers logo (part of the hero picture) clear of the fixed header */
+@media (max-width: 900px) { .hero { padding-top: calc(56vw + 56px); } .hero-photo { top: 64px !important; transform-origin: center top; } }
+@media (min-width: 901px) { .hero { padding-top: calc(18vw + 160px); } .hero-photo { inset: 0 !important; animation: none; background-size: 100% auto; background-position: center calc(94px - 17.8vw); } }
+</style>
 </head>
 <body>
 
