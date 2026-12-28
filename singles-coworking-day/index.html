@@ -165,7 +165,7 @@ f.addEventListener('submit', async function(e){
     fetch('https://formspree.io/f/mbdqoaao',{method:'POST',headers:{'Accept':'application/json'},body:fd}),
     fetch('https://sparked-connection-crm.vercel.app/api/public/event-interest',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
       firstName:data.first_name,lastName:data.last_name,email:data.email,phone:data.phone,city:data.city,dateOfBirth:data.date_of_birth,age:data.age,gender:data.gender,single:'Yes',
-      informedOfFutureEvents:opt,eventsInterestedIn:EVENT,turnstile_token:token,form_rendered_at:shown,website:''})})
+      informedOfFutureEvents:opt,eventsInterestedIn:EVENT,role:data.role,industry:data.industry,linkedin:data.linkedin,introductionsWanted:data.introductions_wanted,introduceTo:data.introduce_me_to,turnstile_token:token,form_rendered_at:shown,website:''})})
   ]);
   if(results.slice(0,2).some(function(r){return r.status==='fulfilled'&&r.value.ok;})) finish();
   else {msg.textContent='Sorry, that did not send. Please try again, or email hello@sparkedconnection.com.'; b.disabled=false; b.textContent='Register your interest';}
