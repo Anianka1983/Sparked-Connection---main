@@ -862,6 +862,10 @@
 @media (max-width: 900px) { .hero { padding-top: calc(56vw + 56px); } .hero-photo { top: 64px !important; transform-origin: center top; } }
 @media (min-width: 901px) { .hero { padding-top: calc(18vw + 160px); } .hero-photo { inset: 0 !important; animation: none; background-size: 100% auto; background-position: center calc(94px - 17.8vw); } }
 </style>
+<style>
+/* Menu button instead of the full menu until there is room for it */
+@media (min-width: 768px) and (max-width: 1179px) { .nav-links, .nav-cta-wrap { display: none; } .mobile-menu-toggle { display: inline-flex; } }
+</style>
 </head>
 <body>
 
